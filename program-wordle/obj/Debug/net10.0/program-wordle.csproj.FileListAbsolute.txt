@@ -1,0 +1,15 @@
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\bin\Debug\net10.0\program-wordle.exe
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\bin\Debug\net10.0\program-wordle.deps.json
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\bin\Debug\net10.0\program-wordle.runtimeconfig.json
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\bin\Debug\net10.0\program-wordle.dll
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\bin\Debug\net10.0\program-wordle.pdb
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.AssemblyInfoInputs.cache
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.AssemblyInfo.cs
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.csproj.CoreCompileInputs.cache
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.sourcelink.json
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.dll
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\refint\program-wordle.dll
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.pdb
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\program-wordle.genruntimeconfig.cache
+C:\aaa\github--TMD--is-2026-projekt\program-wordle\obj\Debug\net10.0\ref\program-wordle.dll
