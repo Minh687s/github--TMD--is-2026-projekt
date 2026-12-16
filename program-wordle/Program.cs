@@ -14,9 +14,10 @@ while(again.ToLower() == "a" )
 
     // Slovník 5písmenných slov uložený v poli
     string[] slova = {"APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD","GHOST", "PLANT", "BRAIN", "WATER", "SMILE"};
-    Random nahoda = new Random();
+    Random nahoda = new Random(); // Vytvoření generátoru náhodných čísel
     bool barevnyRezim = true; // true = barvy, false = text
     bool konecProgramu = false;
+
     while (!konecProgramu)
     {
         Console.Clear();
@@ -27,10 +28,63 @@ while(again.ToLower() == "a" )
         Console.WriteLine("4. Konec");
         Console.Write("Vyberte možnost: ");
         string volba = (Console.ReadLine() ?? "").Trim();  // .Trim() navíc odstraní náhodné mezery před a za vstupem
+
         if (volba == "1")
         {
         Console.Clear();
         // Zde bude kód hry
+        string tajneSlovo = slova[nahoda.Next(slova.Length)].ToUpper(); // Vybere náhodné slovo z pole a převede ho na velká písmena
+        int maxPokusu = 6;
+        int aktualniPokus = 0;
+        bool vyhral = false;
+
+             while (aktualniPokus < maxPokusu && !vyhral) // Hlavní herní smčka (dokud nevyhrál nebo nedojde k vyčerpání pokusů)
+             {
+             Console.Write($"Pokus {aktualniPokus + 1}/{maxPokusu}: ");
+             // Načte vstup, odstraní mezery, převede na velká písmena a ošetří prázdný vstup
+             string tip = Console.ReadLine()?.Trim().ToUpper() ?? ""; 
+                if (tip.Length != tajneSlovo.Length)
+                {
+                Console.WriteLine($"Slovo musí mít přesně {tajneSlovo.Length} písmen!");
+                }
+                else  // Když má slovo správnou délku
+                {
+                aktualniPokus++;     
+                    for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
+                    {
+                        if (tip[i] == tajneSlovo[i])
+                        {
+                        Console.ForegroundColor = ConsoleColor.DarkGreen; //Jestliže je písmeno na správném místě ve slově
+                        }
+                        else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
+                        {
+                        Console.ForegroundColor = ConsoleColor.DarkYellow;
+                        }
+                        else
+                        {
+                        Console.ForegroundColor = ConsoleColor.DarkGray; // Jestliže písmeno ve slově vůbec není
+                        }
+                    Console.Write($" {tip[i]} "); // Vypíše samotné písmeno nastavenou barvou a mezeru za ním
+                    Console.ResetColor();
+                    Console.Write(" ");
+                    }
+                }
+            Console.WriteLine();
+                if (tip == tajneSlovo) // Jestliže hráč uhodl slovo
+                {
+                vyhral = true;
+                }
+            }
+
+        Console.WriteLine();
+            if (vyhral)
+            {
+            Console.WriteLine($"Gratulujeme! Uhodli jste slovo {tajneSlovo} na {aktualniPokus}. pokus.");
+            }
+            else
+            {
+            Console.WriteLine($"Prohráli jste! Tajné slovo bylo: {tajneSlovo}");
+            }
         }
         else if (volba == "2")
         {
