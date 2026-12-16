@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("program-wordle")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2febb966a8a402950221a52611d6a7aed1199ee3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9fbeec6a7a57d491325c57784c6b37bcb0b95bed")]
 [assembly: System.Reflection.AssemblyProductAttribute("program-wordle")]
 [assembly: System.Reflection.AssemblyTitleAttribute("program-wordle")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
