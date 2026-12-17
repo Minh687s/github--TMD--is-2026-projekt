@@ -11,6 +11,9 @@ while(again.ToLower() == "a" )
     Console.WriteLine("******************************************");
     Console.WriteLine("******************************************");
     Console.WriteLine("******************************************");
+    Console.Write("Stiskněte libovolnou klávesu pro vstup do menu:");
+    Console.ReadKey();
+
 
     // Slovník 5písmenných slov uložený v poli
     string[] slova = {"APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD","GHOST", "PLANT", "BRAIN", "WATER", "SMILE"};
@@ -37,12 +40,20 @@ while(again.ToLower() == "a" )
         int maxPokusu = 6;
         int aktualniPokus = 0;
         bool vyhral = false;
+        Console.WriteLine("Tip: Pro nápovědu zadejte '?' (stojí 1 pokus).");
 
              while (aktualniPokus < maxPokusu && !vyhral) // Hlavní herní smčka (dokud nevyhrál nebo nedojde k vyčerpání pokusů)
              {
              Console.Write($"Pokus {aktualniPokus + 1}/{maxPokusu}: ");
              // Načte vstup, odstraní mezery, převede na velká písmena a ošetří prázdný vstup
              string tip = Console.ReadLine()?.Trim().ToUpper() ?? ""; 
+                if (tip == "?")
+                {
+                aktualniPokus++;
+                int nahodnyIndex = nahoda.Next(tajneSlovo.Length);
+                Console.WriteLine($"NÁPOVĚDA: Na {nahodnyIndex + 1}. pozici je písmeno '{tajneSlovo[nahodnyIndex]}'.");
+                continue;
+                }
                 if (tip.Length != tajneSlovo.Length)
                 {
                 Console.WriteLine($"Slovo musí mít přesně {tajneSlovo.Length} písmen!");
@@ -64,7 +75,7 @@ while(again.ToLower() == "a" )
                         {
                         Console.ForegroundColor = ConsoleColor.DarkGray; // Jestliže písmeno ve slově vůbec není
                         }
-                    Console.Write($" {tip[i]} "); // Vypíše samotné písmeno nastavenou barvou a mezeru za ním
+                    Console.Write($" {tip[i]}"); // Vypíše samotné písmeno nastavenou barvou
                     Console.ResetColor();
                     Console.Write(" ");
                     }
@@ -97,9 +108,9 @@ while(again.ToLower() == "a" )
         Console.WriteLine("Cílem hry je uhodnout tajné 5písmenné slovo na 6 pokusů.");
         Console.WriteLine();
         Console.WriteLine("Vyhodnocení písmen textově po každém pokusu:");
-        Console.WriteLine(" SPRAVNÁ POZICE: Písmeno je ve slově a na správném místě.");
-        Console.WriteLine(" JINÁ POZICE: Písmeno ve slově je, ale na jiném místě.");
-        Console.WriteLine(" ŠPATNÁ POZICE: Písmeno ve slově vůbec není.");
+        Console.WriteLine(" SPRAVNĚ: Písmeno je ve slově a na správném místě.");
+        Console.WriteLine(" JINDE: Písmeno ve slově je, ale na jiném místě.");
+        Console.WriteLine(" ŠPATNĚ: Písmeno ve slově vůbec není.");
         Console.WriteLine();
         Console.WriteLine("Vyhodnocení písmen barevně po každém pokusu:");
         Console.WriteLine(" ZELENÁ: Písmeno je ve slově a na správném místě.");
