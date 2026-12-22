@@ -30,14 +30,14 @@ while (!konecProgramu)
     if (volba == "1")
     {
         Console.Clear();
-        // [PŘIDÁNO] Nabídka pro výběr délky slova před začátkem hry
-        string[] zvolenySlovnik = null;
+        // Nabídka pro výběr délky slova před začátkem hry
+        string[]? zvolenySlovnik = null; // Používá se nullable typ, aby bylo možné zkontrolovat, zda byl slovník vybrán
         while (zvolenySlovnik == null)
         {
             Console.WriteLine("=== VÝBĚR DÉLKY SLOVA ===");
-            Console.WriteLine("1. 4 písmena (Lehká)");
-            Console.WriteLine("2. 5 písmen (Střední)");
-            Console.WriteLine("3. 6 písmen (Těžká)");
+            Console.WriteLine("1. 4 písmena");
+            Console.WriteLine("2. 5 písmen");
+            Console.WriteLine("3. 6 písmen");
             Console.Write("Vyberte délku slova (1-3): ");
             string volbaDelky = (Console.ReadLine() ?? "").Trim();
 
@@ -49,8 +49,30 @@ while (!konecProgramu)
                 Console.Clear();
                 Console.WriteLine("Neplatná volba! Zadejte číslo 1 až 3.");
                 Console.WriteLine();
-                Console.Write("Stiskněte libovolnou klávesu pro návrat do menu: ");
-                Console.ReadKey(); // Počká na stisk jakékoliv klávesy, než se program vrátí zpět do menu.
+            }
+        }
+
+        // Výběr herního módu (Klasický, Hard Mode, Hra na čas)
+        Console.Clear();
+        string herniMod = "";
+
+        while (herniMod == "")
+        {
+            Console.WriteLine("=== VÝBĚR HERNÍHO MÓDU ===");
+            Console.WriteLine("1. Klasický mód (bez omezení)");
+            Console.WriteLine("2. Hard Mode (odhalená písmena musí být v dalších tipech)");
+            Console.WriteLine("3. Hra na čas (limit 60 sekund na uhodnutí)");
+            Console.Write("Vyberte mód (1-3): ");
+            string volbaModu = (Console.ReadLine() ?? "").Trim();
+
+            if (volbaModu == "1" || volbaModu == "2" || volbaModu == "3")
+            {
+                herniMod = volbaModu;
+            }
+            else
+            {
+                Console.Clear();
+                Console.WriteLine("Neplatná volba! Zadejte číslo 1 až 3.");
             }
         }
 
@@ -61,87 +83,157 @@ while (!konecProgramu)
         int aktualniPokus = 0;
         bool vyhral = false;
         bool napovedaPouzita = false;
+        // Pomocné proměnné pro Hard Mode a Hru na čas
+        char[] znamePozice = new char[tajneSlovo.Length]; // Ukládá zelená písmena na přesných pozicích
+        string zlutaPismena = ""; // Ukládá všechna dosud nalezená žlutá písmena
+        int casovyLimitSekund = 60;
+        DateTime casStartu = DateTime.Now;
+        bool casVyprsel = false;
+
         Console.WriteLine($"Hádáte slovo na {tajneSlovo.Length} písmen."); // Informace o délce aktuálního slova pro hráče
+        if (herniMod == "2") Console.WriteLine("Mód: HARD MODE (musíte použít všechna odhalená písmena)."); 
+        if (herniMod == "3") Console.WriteLine($"Mód: HRA NA ČAS (máte {casovyLimitSekund} sekund)."); 
         Console.WriteLine("Tip: Pro nápovědu zadejte '?' (stojí 1 pokus).");
 
-            while (aktualniPokus < maxPokusu && !vyhral) // Hlavní herní smyčka (dokud nevyhrál nebo nedojde k vyčerpání pokusů)
+            while (aktualniPokus < maxPokusu && !vyhral && !casVyprsel) // Hlavní herní smyčka (dokud nevyhrál nebo nedojde k vyčerpání pokusů nebo nevyprší čas)
             {
+                if (herniMod == "3")
+                {
+                    double uplynulo = (DateTime.Now - casStartu).TotalSeconds;
+                    int zbyva = casovyLimitSekund - (int)uplynulo;
+                    if (zbyva <= 0)
+                    {
+                        casVyprsel = true;
+                        break;
+                    }
+                    Console.WriteLine($"[Zbývající čas: {zbyva} s]");
+                }
+
                 Console.Write($"Pokus {aktualniPokus + 1}/{maxPokusu}: ");
                 // Načte vstup, odstraní mezery, převede na velká písmena a ošetří prázdný vstup
                 string tip = Console.ReadLine()?.Trim().ToUpper() ?? ""; 
-                    if (tip == "?")
-                    {
-                        if (napovedaPouzita)
-                            {
-                                Console.WriteLine("Nápovědu už jste v této hře vyčerpal!");
-                            }
-                            else
-                            {
-                                napovedaPouzita = true;
-                                aktualniPokus++;
-                                int nahodnyIndex = nahoda.Next(tajneSlovo.Length);
-                                Console.WriteLine($"NÁPOVĚDA: Na {nahodnyIndex + 1}. pozici je písmeno '{tajneSlovo[nahodnyIndex]}'.");
-                            }
-                        continue;
-                    }
-                    if (tip.Length != tajneSlovo.Length)
-                    {
-                        Console.WriteLine($"Slovo musí mít přesně {tajneSlovo.Length} písmen!");
-                    }
-                    else  // Když má slovo správnou délku
-                    {
-                        aktualniPokus++; 
-                        if (barevnyRezim) // Pokud je nastaven barevný režim
-                        {   
-                            for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
-                            {
-                                if (tip[i] == tajneSlovo[i])
-                                {
-                                    Console.ForegroundColor = ConsoleColor.DarkGreen; //Jestliže je písmeno na správném místě ve slově
-                                }
-                                else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
-                                {
-                                    Console.ForegroundColor = ConsoleColor.DarkYellow;
-                                }
-                                else
-                                {
-                                    Console.ForegroundColor = ConsoleColor.DarkGray; // Jestliže písmeno ve slově vůbec není
-                                }
-                                Console.Write($" {tip[i]}"); // Vypíše samotné písmeno nastavenou barvou
-                                Console.ResetColor();
-                                Console.Write(" ");
-                            }
-                        } 
-                        else // Pokud je nastaven textový režim
+                if (herniMod == "3" && (DateTime.Now - casStartu).TotalSeconds >= casovyLimitSekund)
+                {
+                    casVyprsel = true;
+                    Console.WriteLine("\nČas vypršel ještě před odesláním slova!");
+                    break;
+                }
+
+                if (tip == "?")
+                {
+                    if (napovedaPouzita)
                         {
-                            for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
+                            Console.WriteLine("Nápovědu už jste v této hře vyčerpal!");
+                        }
+                        else
+                        {
+                            napovedaPouzita = true;
+                            aktualniPokus++;
+                            int nahodnyIndex = nahoda.Next(tajneSlovo.Length);
+                            Console.WriteLine($"NÁPOVĚDA: Na {nahodnyIndex + 1}. pozici je písmeno '{tajneSlovo[nahodnyIndex]}'.");
+                            znamePozice[nahodnyIndex] = tajneSlovo[nahodnyIndex];
+                        }
+                    continue;
+                }
+                if (tip.Length != tajneSlovo.Length)
+                {
+                    Console.WriteLine($"Slovo musí mít přesně {tajneSlovo.Length} písmen!");
+                    continue; // Přeskočí zbytek smyčky a pokračuje dalším pokusem
+                }
+                //  Validace pravidel pro Hard Mode před vyhodnocením pokusu
+                if (herniMod == "2")
+                {
+                    bool poruseniHardModu = false;
+                    // 1. Kontrola zelených písmen (musí být na stejné pozici)
+                    for (int i = 0; i < tajneSlovo.Length; i++)
+                    {
+                        if (znamePozice[i] != '\0' && tip[i] != znamePozice[i])
+                        {
+                            Console.WriteLine($"HARD MODE: Na {i + 1}. pozici musí být písmeno '{znamePozice[i]}'!");
+                            poruseniHardModu = true;
+                            break;
+                        }
+                    }
+                    // 2. Kontrola žlutých písmen (musí být obsažena kdekoli ve slově)
+                    if (!poruseniHardModu)
+                    {
+                        for (int i = 0; i < zlutaPismena.Length; i++)
+                        {
+                            if (!tip.Contains(zlutaPismena[i]))
                             {
-                                if (tip[i] == tajneSlovo[i])
-                                {
-                                    Console.WriteLine($" {tip[i]} - SPRÁVNĚ"); // Jestliže je písmeno na správném místě ve slově
-                                }
-                                else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
-                                {
-                                    Console.WriteLine($" {tip[i]} - JINDE");
-                                }
-                                else
-                                {
-                                    Console.WriteLine($" {tip[i]} - ŠPATNĚ"); // Jestliže písmeno ve slově vůbec není
-                                }
+                                Console.WriteLine($"HARD MODE: Slovo musí obsahovat již odhalené písmeno '{zlutaPismena[i]}'!");
+                                poruseniHardModu = true;
+                                break;
                             }
                         }
                     }
-                Console.WriteLine();
-                    if (tip == tajneSlovo) // Jestliže hráč uhodl slovo
+
+                    if (poruseniHardModu)
                     {
-                        vyhral = true;
+                        continue; // Pokus se nepočítá, hráč musí zadat slovo znovu
                     }
+                }
+        
+                aktualniPokus++; 
+                if (barevnyRezim) // Pokud je nastaven barevný režim
+                {   
+                    for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
+                    {
+                        if (tip[i] == tajneSlovo[i])
+                        {
+                            Console.ForegroundColor = ConsoleColor.DarkGreen; //Jestliže je písmeno na správném místě ve slově
+                            znamePozice[i] = tip[i]; // Uložení zeleného písmene pro Hard Mode
+                        }
+                        else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
+                        {
+                            Console.ForegroundColor = ConsoleColor.DarkYellow;
+                            if (!zlutaPismena.Contains(tip[i])) zlutaPismena += tip[i]; // Uložení žlutého písmene
+                        }
+                        else
+                        {
+                            Console.ForegroundColor = ConsoleColor.DarkGray; // Jestliže písmeno ve slově vůbec není
+                        }
+                        Console.Write($" {tip[i]}"); // Vypíše samotné písmeno nastavenou barvou
+                        Console.ResetColor();
+                        Console.Write(" ");
+                    }
+                } 
+                else // Pokud je nastaven textový režim
+                {
+                    for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
+                    {
+                        if (tip[i] == tajneSlovo[i])
+                        {
+                            Console.WriteLine($" {tip[i]} - SPRÁVNĚ"); // Jestliže je písmeno na správném místě ve slově
+                            znamePozice[i] = tip[i];
+                        }
+                        else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
+                        {
+                            Console.WriteLine($" {tip[i]} - JINDE");
+                            if (!zlutaPismena.Contains(tip[i])) zlutaPismena += tip[i];
+                        }
+                        else
+                        {
+                            Console.WriteLine($" {tip[i]} - ŠPATNĚ"); // Jestliže písmeno ve slově vůbec není
+                        }
+                    }
+                }
+                
+            Console.WriteLine();
+                if (tip == tajneSlovo) // Jestliže hráč uhodl slovo
+                {
+                    vyhral = true;
+                }
             }
 
         Console.WriteLine();
             if (vyhral)
             {
                 Console.WriteLine($"Gratulujeme! Uhodli jste slovo {tajneSlovo} na {aktualniPokus}. pokus.");
+            }
+            else if (casVyprsel)
+            {
+                Console.WriteLine($"Prohráli jste! Vypršel čas. Tajné slovo bylo: {tajneSlovo}");
             }
             else
             {
@@ -158,7 +250,11 @@ while (!konecProgramu)
     {
         Console.Clear();
         Console.WriteLine("=== JAK HRÁT ===");
-        Console.WriteLine("Cílem hry je uhodnout tajné 5písmenné slovo na (4 až 6 písmen dle výběru) 6 pokusů.");
+        Console.WriteLine("Cílem hry je uhodnout tajné slovo (4 až 6 písmen dle výběru) na 6 pokusů.");
+        Console.WriteLine();
+        Console.WriteLine(" KLASICKÝ MÓD: Standardní pravidla bez dalších omezení.");
+        Console.WriteLine(" HARD MODE: Všechna odhalená písmena (zelená i žlutá) musíte použít v dalších tipech.");
+        Console.WriteLine(" HRA NA ČAS: Na uhodnutí slova máte časový limit 60 sekund.");
         Console.WriteLine();
         Console.WriteLine("Vyhodnocení písmen textově po každém pokusu:");
         Console.WriteLine(" SPRÁVNĚ: Písmeno je ve slově a na správném místě.");
