@@ -8,8 +8,10 @@ Console.WriteLine("******************************************");
 Console.Write("Stiskněte libovolnou klávesu pro vstup do menu:");
 Console.ReadKey();
 
-// Slovník 5písmenných slov uložený v poli
-string[] slova = {"APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD","GHOST", "PLANT", "BRAIN", "WATER", "SMILE"};
+// Slovníky slov uložený v poli
+string[] slova4 = { "BOOK", "TREE", "STAR", "FIRE", "WIND", "MOON", "FISH", "SHIP", "GOLD", "TIME" };
+string[] slova5 = { "APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE" };
+string[] slova6 = { "PLANET", "ORANGE", "CASTLE", "FRIEND", "ROCKET", "SUMMER", "WINTER", "BRIDGE", "FOREST", "SILVER" };
 Random nahoda = new Random(); // Vytvoření generátoru náhodných čísel
 bool barevnyRezim = true; // true = barvy, false = text
 bool konecProgramu = false;
@@ -18,7 +20,7 @@ while (!konecProgramu)
 {
     Console.Clear();
     Console.WriteLine("Režim zobrazení: " + (barevnyRezim ? "BAREVNÝ" : "TEXTOVÝ")); // Vypíše do konzole aktuální stav nastavení zobrazení
-    Console.WriteLine("1. Hrát hru");
+    Console.WriteLine("1. Hrát hru...");
     Console.WriteLine("2. Změnit zobrazení (Barvy / Text)");
     Console.WriteLine("3. Jak hrát");
     Console.WriteLine("4. Konec");
@@ -28,12 +30,38 @@ while (!konecProgramu)
     if (volba == "1")
     {
         Console.Clear();
+        // [PŘIDÁNO] Nabídka pro výběr délky slova před začátkem hry
+        string[] zvolenySlovnik = null;
+        while (zvolenySlovnik == null)
+        {
+            Console.WriteLine("=== VÝBĚR DÉLKY SLOVA ===");
+            Console.WriteLine("1. 4 písmena (Lehká)");
+            Console.WriteLine("2. 5 písmen (Střední)");
+            Console.WriteLine("3. 6 písmen (Těžká)");
+            Console.Write("Vyberte délku slova (1-3): ");
+            string volbaDelky = (Console.ReadLine() ?? "").Trim();
+
+            if (volbaDelky == "1") zvolenySlovnik = slova4;
+            else if (volbaDelky == "2") zvolenySlovnik = slova5;
+            else if (volbaDelky == "3") zvolenySlovnik = slova6;
+            else
+            {
+                Console.Clear();
+                Console.WriteLine("Neplatná volba! Zadejte číslo 1 až 3.");
+                Console.WriteLine();
+                Console.Write("Stiskněte libovolnou klávesu pro návrat do menu: ");
+                Console.ReadKey(); // Počká na stisk jakékoliv klávesy, než se program vrátí zpět do menu.
+            }
+        }
+
+        Console.Clear();
         // Zde bude kód hry
-        string tajneSlovo = slova[nahoda.Next(slova.Length)].ToUpper(); // Vybere náhodné slovo z pole a převede ho na velká písmena
+        string tajneSlovo = zvolenySlovnik[nahoda.Next(zvolenySlovnik.Length)].ToUpper(); // Vybere náhodné slovo z pole a převede ho na velká písmena
         int maxPokusu = 6;
         int aktualniPokus = 0;
         bool vyhral = false;
         bool napovedaPouzita = false;
+        Console.WriteLine($"Hádáte slovo na {tajneSlovo.Length} písmen."); // Informace o délce aktuálního slova pro hráče
         Console.WriteLine("Tip: Pro nápovědu zadejte '?' (stojí 1 pokus).");
 
             while (aktualniPokus < maxPokusu && !vyhral) // Hlavní herní smyčka (dokud nevyhrál nebo nedojde k vyčerpání pokusů)
@@ -130,7 +158,7 @@ while (!konecProgramu)
     {
         Console.Clear();
         Console.WriteLine("=== JAK HRÁT ===");
-        Console.WriteLine("Cílem hry je uhodnout tajné 5písmenné slovo na 6 pokusů.");
+        Console.WriteLine("Cílem hry je uhodnout tajné 5písmenné slovo na (4 až 6 písmen dle výběru) 6 pokusů.");
         Console.WriteLine();
         Console.WriteLine("Vyhodnocení písmen textově po každém pokusu:");
         Console.WriteLine(" SPRÁVNĚ: Písmeno je ve slově a na správném místě.");
