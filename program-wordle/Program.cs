@@ -151,20 +151,16 @@ while (!konecProgramu)
                         {
                             Console.WriteLine($"HARD MODE: Na {i + 1}. pozici musí být písmeno '{znamePozice[i]}'!");
                             poruseniHardModu = true;
-                            break;
                         }
                     }
                     // 2. Kontrola žlutých písmen (musí být obsažena kdekoli ve slově)
-                    if (!poruseniHardModu)
+
+                    for (int i = 0; i < zlutaPismena.Length; i++)
                     {
-                        for (int i = 0; i < zlutaPismena.Length; i++)
+                        if (!tip.Contains(zlutaPismena[i]))
                         {
-                            if (!tip.Contains(zlutaPismena[i]))
-                            {
-                                Console.WriteLine($"HARD MODE: Slovo musí obsahovat již odhalené písmeno '{zlutaPismena[i]}'!");
-                                poruseniHardModu = true;
-                                break;
-                            }
+                            Console.WriteLine($"HARD MODE: Slovo musí obsahovat již odhalené písmeno '{zlutaPismena[i]}'!");
+                            poruseniHardModu = true;
                         }
                     }
 
